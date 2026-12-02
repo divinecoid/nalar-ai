@@ -1,0 +1,17 @@
+# secrets and local state
+.env
+.env.*
+!.env.production.example
+*.local
+.claude/settings.local.json
+
+# build output
+node_modules/
+.svelte-kit/
+frontend/build/
+*.exe
+backend/eval-report/
+eval-report/
+
+# logs
+*.log

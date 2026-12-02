@@ -1,0 +1,4 @@
+*.exe
+eval-report
+.env
+*.log

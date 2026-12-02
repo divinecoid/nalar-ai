@@ -1,0 +1,49 @@
+# Production stack for Dokploy (Docker Compose type). Only `web` is reachable from outside, on host port ${WEB_PORT}
+# (IP:port mode, no domain). postgres and backend never publish ports.
+# With a domain later: remove `ports` below and attach the domain to service `web`, container port 80.
+#
+# Required environment (set in Dokploy → Environment, never commit): see .env.production.example
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nalar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: nalar
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nalar -d nalar"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://nalar:${POSTGRES_PASSWORD}@postgres:5432/nalar?sslmode=disable
+      NALAR_JWT_SECRET: ${NALAR_JWT_SECRET:?set NALAR_JWT_SECRET}
+      NALAR_ENCRYPTION_KEY: ${NALAR_ENCRYPTION_KEY:?set NALAR_ENCRYPTION_KEY}
+      # Public origin of the app, exactly as the browser shows it, e.g. http://203.0.113.10:8088 (used for CORS and the MCP Origin check).
+      ALLOWED_ORIGIN: ${PUBLIC_URL:?set PUBLIC_URL}
+      NALAR_TRUST_PROXY: "true"   # backend is only reachable through nginx, which sets the real client IP
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      ANTHROPIC_MODEL_FAST: ${ANTHROPIC_MODEL_FAST:-}   # leave empty until evalcmp validates the cheap model
+      # NOTE: no Anthropic API key here. Each organization saves its own key in the web app (Settings).
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8088}:80"   # http://<server-ip>:${WEB_PORT}
+
+volumes:
+  pgdata:

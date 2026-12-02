@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nalar": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp",
+      "headers": { "Authorization": "Bearer ${NALAR_MCP_TOKEN}" }
+    }
+  }
+}

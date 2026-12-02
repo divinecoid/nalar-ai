@@ -1,0 +1,12 @@
+:root {
+	--navy: #161d4b;
+	--blue: #4b6ce7;
+	--violet: #6c63f7;
+	--white: #fff;
+	--bg: #f3f4fb;
+	--border: #dfe2f3;
+	--gradient: linear-gradient(90deg, var(--blue), var(--violet));
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--navy); background: var(--bg); }
+button { font: inherit; cursor: pointer; }
