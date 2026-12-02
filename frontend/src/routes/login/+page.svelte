@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { login, register } from '$lib/api';
 
-	let mode = $state<'login' | 'register'>('login');
+	let mode = $derived(page.url.searchParams.get('mode') === 'register' ? 'register' : 'login');
 	let email = $state('');
 	let password = $state('');
 	let name = $state('');
@@ -24,11 +25,6 @@
 		}
 	}
 
-	function toggle(e: Event) {
-		e.preventDefault();
-		mode = mode === 'login' ? 'register' : 'login';
-		error = '';
-	}
 </script>
 
 <main>
@@ -40,13 +36,13 @@
 		<label>Email<input type="email" bind:value={email} required autocomplete="email" /></label>
 		<label>
 			Password
-			<input type="password" bind:value={password} required minlength="8" autocomplete={mode === 'login' ? 'current-password' : 'new-password'} />
+			<input type="password" bind:value={password} required minlength={mode === 'register' ? 8 : undefined} autocomplete={mode === 'login' ? 'current-password' : 'new-password'} />
 		</label>
 		{#if error}<p class="err">{error}</p>{/if}
 		<button disabled={busy}>{busy ? 'Memproses…' : mode === 'login' ? 'Masuk' : 'Daftar'}</button>
 		<p class="sw">
 			{mode === 'login' ? 'Belum punya akun?' : 'Sudah punya akun?'}
-			<a href="#switch" onclick={toggle}>{mode === 'login' ? 'Daftar' : 'Masuk'}</a>
+			<a href={mode === 'login' ? '/login?mode=register' : '/login'} onclick={() => (error = '')}>{mode === 'login' ? 'Daftar' : 'Masuk'}</a>
 		</p>
 	</form>
 </main>

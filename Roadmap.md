@@ -47,6 +47,15 @@ gantt
 - [ ] UI editor: sebelum/sesudah, skor per dimensi, copy
 - [ ] Rate limit dan caching dasar
 
+#### Progres 2 Desember 2026
+
+- [x] Pemeriksaan pola data sensitif dan penyamaran manual di editor web sebelum pengiriman.
+- [x] Perbandingan jumlah kata, karakter, dan skor kualitas, termasuk rincian skor per dimensi di editor dan detail riwayat.
+- [x] Salin hasil, unduh perbandingan sebagai teks, dan buka hasil sebagai prompt baru di editor.
+- [x] Akses langsung ke formulir registrasi publik dari tombol Mulai, serta pilihan API key Anthropic atau OpenAI di Settings.
+
+Status rilis **tersedia di repositori lokal, belum dideploy**. Pemeriksaan tipe frontend, uji penyamaran dan penghitungan teks, serta build produksi lulus. Lihat [[Technical Plan#4.1 Prompt Improver (fitur utama)|catatan teknis Prompt Improver]].
+
 ### Phase 2 — Skill Generator
 - [ ] Generator struktur Skill + validator Go
 - [ ] Skill editor + versioning

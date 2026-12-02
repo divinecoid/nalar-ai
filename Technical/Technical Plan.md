@@ -89,6 +89,12 @@ Contoh: `Buatkan aplikasi inventory pakai golang.`
 
 Fitur: enhancement otomatis, deteksi ambiguitas, deteksi requirement hilang, context enrichment, identifikasi constraint, spesifikasi format output, perbandingan sebelum/sesudah, copy/export.
 
+**Alur editor web.** Editor menampilkan jumlah kata dan karakter saat pengguna mengetik. Pemeriksaan berbasis pola berjalan di browser dan menandai alamat email, pola kunci API OpenAI atau Anthropic, token GitHub, ID kunci akses AWS, dan kunci privat PEM. Saat ada temuan, pengguna bisa menyamarkannya atau memilih tetap mengirim teks asli. Prompt yang dikirim diproses oleh penyedia AI dan dapat tersimpan di riwayat.
+
+**Hasil dan riwayat.** Editor dan halaman detail riwayat memakai komponen perbandingan yang sama untuk menampilkan teks awal dan hasil, selisih jumlah kata dan karakter, serta skor evaluator sebelum dan sesudah. Pengguna dapat membuka rincian per dimensi, menyalin hasil, dan mengunduh perbandingan dalam format teks. Di editor, hasil juga bisa dipakai sebagai draf prompt baru. Jumlah kata dan karakter mengukur panjang teks, sementara pemakaian token tetap mengikuti data penggunaan API.
+
+**Registrasi dan penyedia AI.** Pengunjung dapat membuat akun dengan email dan password melalui formulir publik. Organisasi baru memiliki ruang kerja sendiri. Owner atau admin dapat menyimpan key Anthropic atau OpenAI di Settings. NALAR memvalidasi akses model sebelum menyimpan key secara terenkripsi. Key yang terakhir disimpan dipakai untuk web dan MCP. Jika key aktif dihapus, NALAR memakai key lain yang tersimpan. Model bawaan OpenAI adalah GPT‑4o mini.
+
 ### 4.2 Enterprise Prompt Standard
 Rubric 100 poin. Lihat [[NALAR Framework]].
 

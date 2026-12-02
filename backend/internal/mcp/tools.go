@@ -33,7 +33,7 @@ func obj(props map[string]any, required ...string) map[string]any {
 func str(desc string) map[string]any { return map[string]any{"type": "string", "description": desc} }
 
 var toolDefs = []toolDef{
-	{"improve_prompt", "Rewrite a vague prompt into a structured, enterprise-grade prompt (NALAR Framework) and score it. Uses the organization's Anthropic key; the result is saved to history.",
+	{"improve_prompt", "Rewrite a vague prompt into a structured, enterprise-grade prompt (NALAR Framework) and score it. Uses the organization's active AI provider key; the result is saved to history.",
 		obj(map[string]any{"prompt": str("The raw prompt to improve")}, "prompt"),
 		map[string]any{"title": "Improve prompt", "readOnlyHint": false, "openWorldHint": true}},
 	{"evaluate_prompt", "Quickly score a prompt against the 100-point NALAR rubric (offline heuristic, no LLM cost).",
@@ -124,9 +124,9 @@ func (s *Server) improve(ctx context.Context, p principal, args json.RawMessage)
 	out, err := s.Improver.Improve(ctx, p.OrgID, p.UserID, in.Prompt)
 	switch {
 	case errors.Is(err, aikeys.ErrNoKey):
-		return toolErr("Anthropic API key belum diatur. Minta owner/admin mengaturnya di NALAR → Settings.")
+		return toolErr("API key penyedia AI belum diatur. Minta owner/admin mengaturnya di NALAR → Settings.")
 	case errors.Is(err, ai.ErrUnauthorized):
-		return toolErr("Anthropic API key ditolak. Perbarui di NALAR → Settings.")
+		return toolErr("API key penyedia AI ditolak. Perbarui di NALAR → Settings.")
 	case err != nil:
 		return toolErr("Gagal memproses prompt. Coba lagi.")
 	}

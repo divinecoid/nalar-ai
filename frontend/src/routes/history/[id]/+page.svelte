@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
+	import PromptComparison from '$lib/PromptComparison.svelte';
 	import { ApiError, deletePrompt, getPrompt, getToken, saveSkill, type PromptDetail } from '$lib/api';
 
 	let d = $state<PromptDetail | null>(null);
@@ -50,17 +51,7 @@
 	<p><a href="/history">← Riwayat</a></p>
 	{#if error}<p class="err">{error}</p>{/if}
 	{#if d}
-		<section class="grid">
-			<div class="card">
-				<h2>Sebelum <b>{d.before?.total ?? '–'}/100</b></h2>
-				<pre>{d.original}</pre>
-			</div>
-			<div class="card">
-				<h2>Sesudah <b>{d.after.total}/100</b> · {d.after.label}</h2>
-				<pre>{d.improved}</pre>
-				<button class="ghost" onclick={() => navigator.clipboard.writeText(d!.improved)}>Copy</button>
-			</div>
-		</section>
+		<PromptComparison original={d.original} improved={d.improved} before={d.before} after={d.after} />
 		<p class="muted">{d.provider} · refinement {d.iterations}x · {d.created_by}</p>
 
 		<section class="card">
@@ -81,17 +72,13 @@
 <style>
 	main { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 16px; }
 	.card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-	.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 	h2 { font-size: 1rem; margin: 0 0 8px; }
-	pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85rem; margin: 0; }
 	form { display: grid; gap: 8px; }
 	input { border: 1px solid var(--border); border-radius: 10px; padding: 10px; font: inherit; }
 	button { border: 0; border-radius: 12px; padding: 10px 18px; color: #fff; background: var(--gradient); width: fit-content; }
-	button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); margin-top: 10px; }
 	button.danger { background: transparent; color: #c0262d; border: 1px solid #c0262d; }
 	.muted { opacity: 0.65; font-size: 0.85rem; margin: 0; }
 	.ok { color: #1a7f4b; }
 	.err { color: #c0262d; }
 	a { color: var(--blue); }
-	@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
 </style>

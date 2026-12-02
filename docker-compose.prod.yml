@@ -35,7 +35,7 @@ services:
       NALAR_TRUST_PROXY: "true"   # backend is only reachable through nginx, which sets the real client IP
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
       ANTHROPIC_MODEL_FAST: ${ANTHROPIC_MODEL_FAST:-}   # leave empty until evalcmp validates the cheap model
-      # NOTE: no Anthropic API key here. Each organization saves its own key in the web app (Settings).
+      # Each organization saves its Anthropic or OpenAI API key in Settings.
 
   web:
     build: ./frontend

@@ -27,7 +27,7 @@ docker compose up -d          # Postgres + Redis
 cd backend; go run ./cmd/api  # API di :8080, migrasi otomatis saat start
 cd frontend; npm install; npm run dev   # UI di :5173 (proxy /api -> :8080)
 ```
-4. Buka UI, daftar akun, lalu **Settings → masukkan Anthropic API key**.
+4. Buka UI, pilih **Mulai** untuk mendaftar, lalu pilih **Anthropic** atau **OpenAI** di **Settings** dan simpan API key Anda.
 
 `DATABASE_URL` default: `postgres://nalar:nalar@localhost:5432/nalar?sslmode=disable`. `NALAR_MOCK=true` menjalankan improve offline tanpa key (dev).
 

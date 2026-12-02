@@ -8,7 +8,7 @@ created: 2026-12-02
 
 # NALAR AI
 > **Better Instructions. Better Intelligence.**
-> *Enterprise AI Instruction Engineering Platform* — a product of **DIVINE — Impact Driven IT Solutions**.
+> *Enterprise AI Instruction Engineering Platform*.
 
 NALAR AI mengubah instruksi AI yang sederhana, tidak terstruktur, dan ambigu menjadi instruksi profesional berstandar enterprise, lalu mengemasnya menjadi **reusable AI Skills** yang bisa dipasang dan dipakai langsung di Claude.
 

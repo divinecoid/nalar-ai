@@ -16,7 +16,6 @@ related: ["[[00 - Home]]", "[[Business Plan]]"]
 | Tagline | **Better Instructions. Better Intelligence.** |
 | Kategori | AI Prompt Engineering & Skill Management |
 | Positioning | Enterprise AI Instruction Engineering Platform |
-| Induk | DIVINE — Impact Driven IT Solutions |
 | Tagline distribusi | *Install Once. Improve Every Prompt.* |
 
 **Makna nama**: *nalar* = daya berpikir, penalaran. Menekankan kualitas berpikir dan struktur instruksi. Mudah diucapkan, terdengar premium, dan bisa tumbuh dari prompt generator menjadi platform manajemen skill.

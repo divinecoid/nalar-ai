@@ -10,7 +10,7 @@ type Config struct {
 	Port             string
 	DatabaseURL      string
 	JWTSecret        string
-	EncryptionKey    string // base64, 32 bytes: encrypts users' Anthropic keys at rest
+	EncryptionKey    string // base64, 32 bytes: encrypts AI provider keys at rest
 	AnthropicModel   string
 	FastModel        string // ANTHROPIC_MODEL_FAST: cheaper model for analysis+evaluation; empty = tiering off
 	PricingJSON      string // NALAR_PRICING_JSON: optional price overrides per 1M tokens

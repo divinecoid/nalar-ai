@@ -12,8 +12,8 @@ import (
 	"time"
 )
 
-// ErrUnauthorized means Anthropic rejected the API key.
-var ErrUnauthorized = errors.New("anthropic: API key ditolak")
+// ErrUnauthorized means the provider rejected the API key.
+var ErrUnauthorized = errors.New("API key ditolak")
 
 type Anthropic struct {
 	APIKey  string

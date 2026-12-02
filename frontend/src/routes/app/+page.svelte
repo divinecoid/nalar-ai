@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
+	import PromptComparison from '$lib/PromptComparison.svelte';
+	import { reviewSensitiveText, textMetrics } from '$lib/prompt-review';
 	import { ApiError, getToken, improve, type ImproveResult } from '$lib/api';
 
 	let prompt = $state('Buatkan laporan penjualan dari Excel.');
@@ -8,12 +10,16 @@
 	let loading = $state(false);
 	let error = $state('');
 	let needsKey = $state(false);
+	let review = $derived(reviewSensitiveText(prompt));
+	let metrics = $derived(textMetrics(prompt));
+	const format = new Intl.NumberFormat('id-ID');
 
 	onMount(() => {
 		if (!getToken()) goto('/login');
 	});
 
-	async function run() {
+	async function run(allowSensitive = false) {
+		if (loading || !prompt.trim() || (!allowSensitive && review.findings.length)) return;
 		loading = true;
 		error = '';
 		needsKey = false;
@@ -27,6 +33,12 @@
 			loading = false;
 		}
 	}
+
+	function editResult() {
+		if (!result) return;
+		prompt = result.improved;
+		document.getElementById('p')?.focus();
+	}
 </script>
 
 <main>
@@ -37,25 +49,33 @@
 
 	<section class="card">
 		<label for="p">Tulis instruksi Anda</label>
-		<textarea id="p" rows="4" bind:value={prompt}></textarea>
-		<button onclick={run} disabled={loading || !prompt.trim()}>
-			{loading ? 'Memproses…' : 'Improve Prompt'}
-		</button>
+		<textarea id="p" rows="6" bind:value={prompt} aria-describedby="prompt-metrics"></textarea>
+		<p class="meta" id="prompt-metrics">{format.format(metrics.words)} kata · {format.format(metrics.characters)} karakter</p>
+		{#if review.findings.length}
+			<div class="sensitive">
+				<strong>Periksa data sensitif sebelum mengirim prompt</strong>
+				<ul>
+					{#each review.findings as finding}
+						<li>{finding.label} ({finding.count})</li>
+					{/each}
+				</ul>
+				<p>Pemeriksaan pola berjalan di browser. Saat diproses, isi prompt dikirim ke penyedia AI dan dapat tersimpan di riwayat.</p>
+				<button type="button" class="ghost" disabled={loading} onclick={() => (prompt = review.masked)}>Samarkan temuan</button>
+				<button type="button" class="ghost" disabled={loading} onclick={() => run(true)}>{loading ? 'Memproses…' : 'Tetap kirim'}</button>
+			</div>
+		{:else}
+			<button type="button" onclick={() => run()} disabled={loading || !prompt.trim()}>
+				{loading ? 'Memproses…' : 'Perbaiki prompt'}
+			</button>
+		{/if}
 		{#if error}<p class="err">{error} {#if needsKey}<a href="/settings">Buka Settings</a>{/if}</p>{/if}
 	</section>
 
 	{#if result}
-		<section class="grid">
-			<div class="card">
-				<h2>Sebelum <b>{result.before.total}/100</b></h2>
-				<pre>{result.original}</pre>
-			</div>
-			<div class="card">
-				<h2>Sesudah <b>{result.after.total}/100</b> · {result.after.label}</h2>
-				<pre>{result.improved}</pre>
-				<button class="ghost" onclick={() => navigator.clipboard.writeText(result!.improved)}>Copy</button>
-			</div>
-		</section>
+		<div class="results">
+			<PromptComparison original={result.original} improved={result.improved} before={result.before} after={result.after} />
+			<button type="button" class="ghost" disabled={loading} onclick={editResult}>Edit hasil sebagai prompt baru</button>
+		</div>
 
 		{#if result.analysis && (result.analysis.ambiguities?.length || result.after.suggestions?.length)}
 			<section class="card notes">
@@ -85,12 +105,14 @@
 	button { margin-top: 12px; border: 0; border-radius: 12px; padding: 10px 18px; color: #fff; background: var(--gradient); }
 	button:disabled { opacity: 0.5; cursor: not-allowed; }
 	button.ghost { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
-	.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+	.results { margin-top: 20px; }
+	.sensitive { background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; padding: 14px; border-radius: 12px; }
+	.sensitive ul { margin: 8px 0; padding-left: 20px; }
+	.sensitive p { margin: 8px 0 0; font-size: 0.9rem; }
+	.sensitive button { margin-right: 8px; }
 	h2 { font-size: 1rem; margin: 0 0 8px; }
-	pre { white-space: pre-wrap; word-break: break-word; font-size: 0.85rem; margin: 0; }
 	.err { color: #c0262d; }
 	.notes { margin-top: 16px; }
 	.notes ul { margin: 0 0 8px; padding-left: 20px; }
 	.meta { font-size: 0.8rem; opacity: 0.65; }
-	@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
 </style>

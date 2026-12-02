@@ -64,9 +64,9 @@ func (h Handler) improve(c *fiber.Ctx) error {
 	out, err := Service{Keys: h.Keys, Store: h.Store}.Improve(c.Context(), auth.OrgID(c), auth.UserID(c), in.Prompt)
 	switch {
 	case errors.Is(err, aikeys.ErrNoKey):
-		return bad(c, 409, "api_key_missing", "Atur Anthropic API key di Settings terlebih dahulu.")
+		return bad(c, 409, "api_key_missing", "Atur API key penyedia AI di Settings terlebih dahulu.")
 	case errors.Is(err, ai.ErrUnauthorized):
-		return bad(c, 409, "api_key_rejected", "API key ditolak oleh Anthropic. Perbarui di Settings.")
+		return bad(c, 409, "api_key_rejected", "API key ditolak penyedia AI. Perbarui di Settings.")
 	case err != nil:
 		// Log details server-side; return a generic message to the client.
 		c.Context().Logger().Printf("improve failed: %v", err)

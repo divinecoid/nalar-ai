@@ -15,10 +15,10 @@
 	const faqs = [
 		{
 			q: 'Apakah NALAR resmi dari Anthropic atau bersertifikasi Claude Academy?',
-			a: 'Tidak. NALAR adalah produk independen dari DIVINE. Standar kami berbasis praktik prompting yang dipublikasikan Anthropic (kejelasan, konteks, instruksi eksplisit, struktur XML, spesifikasi output). Skor kualitas adalah alat bantu evaluasi, bukan jaminan kualitas output AI.'
+			a: 'Tidak. NALAR adalah produk independen. Standar kami berbasis praktik prompting yang dipublikasikan Anthropic (kejelasan, konteks, instruksi eksplisit, struktur XML, spesifikasi output). Skor kualitas adalah alat bantu evaluasi, bukan jaminan kualitas output AI.'
 		},
 		{
-			q: 'Bagaimana API key Anthropic saya diamankan?',
+			q: 'Bagaimana API key saya diamankan?',
 			a: 'Key diverifikasi saat Anda memasukkannya, lalu disimpan terenkripsi (AES-256-GCM) dan tidak pernah ditampilkan kembali. Hanya owner atau admin organisasi yang dapat mengubahnya, dan setiap perubahan tercatat di audit log.'
 		},
 		{
@@ -42,7 +42,7 @@
 
 <svelte:head>
 	<title>NALAR AI — Better Instructions. Better Intelligence.</title>
-	<meta name="description" content="NALAR AI mengubah prompt mentah menjadi instruksi AI berstandar enterprise, lalu mengemasnya menjadi Skill yang bisa dipakai ulang di Claude. Platform dari DIVINE." />
+	<meta name="description" content="NALAR AI mengubah prompt mentah menjadi instruksi AI berstandar enterprise, lalu mengemasnya menjadi Skill yang bisa dipakai ulang di Claude." />
 	<meta property="og:title" content="NALAR AI — Better Instructions. Better Intelligence." />
 	<meta property="og:description" content="Standarkan cara tim Anda berinstruksi ke AI. Prompt jadi jelas, terukur, konsisten, dan bisa dieksekusi." />
 	<meta property="og:type" content="website" />
@@ -75,7 +75,7 @@
 		</nav>
 		<div class="actions">
 			<a class="link" href="/login">Masuk</a>
-			<a class="btn sm" href="/login">Mulai</a>
+			<a class="btn sm" href="/login?mode=register">Mulai</a>
 		</div>
 	</div>
 </header>
@@ -92,10 +92,10 @@
 					lalu mengemasnya menjadi Skill yang bisa dipakai ulang di Claude.
 				</p>
 				<div class="cta">
-					<a class="btn" href="/login">Mulai sekarang</a>
+					<a class="btn" href="/login?mode=register">Mulai sekarang</a>
 					<a class="btn ghost" href="#harga">Lihat harga</a>
 				</div>
-				<p class="fine">Berbasis praktik prompting Anthropic · Produk independen dari DIVINE</p>
+				<p class="fine">Berbasis praktik prompting Anthropic</p>
 			</div>
 
 			<figure class="demo" aria-label="Contoh sebelum dan sesudah">
@@ -175,17 +175,17 @@
 			<article class="plan">
 				<p class="tag">Tersedia</p>
 				<h3>Platform</h3>
-				<p class="pitch">Bawa API key Anthropic sendiri.</p>
+				<p class="pitch">Bawa API key Anthropic atau OpenAI sendiri.</p>
 				<p class="price"><b>{idr(PLATFORM_PRICE_PER_USER)}</b><span> / user / bulan</span></p>
 				<ul>
 					<li>Semua fitur NALAR: improve, skor, riwayat, library Skill</li>
 					<li>Akses MCP dan CLI</li>
-					<li>Anda membayar Anthropic langsung. Estimasi {idr(COST.low)}–{idr(COST.high)} per improve</li>
+					<li>Anda membayar penyedia AI langsung. Estimasi Anthropic {idr(COST.low)}–{idr(COST.high)} per improve</li>
 					<li>Fair-use 500 improve / user / bulan</li>
 					<li>Diskon tahunan: bayar 10 bulan untuk 12</li>
 				</ul>
-				<p class="for">Cocok bila perusahaan sudah punya akun Anthropic atau butuh kontrol data dan biaya sendiri.</p>
-				<a class="btn" href="/login">Mulai dengan Platform</a>
+				<p class="for">Cocok bila perusahaan sudah punya akun Anthropic atau OpenAI, atau butuh kontrol data dan biaya sendiri.</p>
+				<a class="btn" href="/login?mode=register">Mulai dengan Platform</a>
 			</article>
 
 			<article class="plan featured">
@@ -261,14 +261,14 @@
 		<div class="wrap">
 			<h2>Better Instructions. Better Intelligence.</h2>
 			<p>Mulai standarkan cara tim Anda berinstruksi ke AI.</p>
-			<a class="btn light" href="/login">Mulai sekarang</a>
+			<a class="btn light" href="/login?mode=register">Mulai sekarang</a>
 		</div>
 	</section>
 </main>
 
 <footer>
 	<div class="wrap foot">
-		<span>© {new Date().getFullYear()} NALAR AI · DIVINE — Impact Driven IT Solutions</span>
+		<span>© {new Date().getFullYear()} NALAR AI</span>
 		<span>NALAR adalah produk independen dan tidak berafiliasi dengan Anthropic.</span>
 	</div>
 </footer>

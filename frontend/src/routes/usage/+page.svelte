@@ -95,8 +95,8 @@
 		</section>
 
 		<p class="muted">
-			Biaya dihitung dari token yang dilaporkan Anthropic dan tabel harga versi {report.price_version}. Kurs {idr(USD_IDR_ASSUMPTION)}/USD adalah asumsi;
-			tagihan resmi ada di akun Anthropic Anda.
+			Biaya dihitung dari token yang dilaporkan penyedia AI dan tabel harga versi {report.price_version}. Kurs {idr(USD_IDR_ASSUMPTION)}/USD adalah asumsi;
+			tagihan resmi ada di akun penyedia AI Anda.
 		</p>
 	{/if}
 </main>

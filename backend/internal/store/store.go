@@ -134,6 +134,7 @@ func (s *Store) MemberRole(ctx context.Context, orgID, userID string) (string, e
 }
 
 type ProviderKey struct {
+	Provider  string
 	Encrypted []byte
 	Hint      string
 	UpdatedAt time.Time
@@ -151,8 +152,11 @@ func (s *Store) SaveProviderKey(ctx context.Context, orgID, userID, provider str
 
 func (s *Store) GetProviderKey(ctx context.Context, orgID, provider string) (*ProviderKey, error) {
 	var k ProviderKey
-	err := s.Pool.QueryRow(ctx, `SELECT encrypted_api_key, key_hint, updated_at FROM ai_provider_configs WHERE organization_id=$1 AND provider=$2`,
-		orgID, provider).Scan(&k.Encrypted, &k.Hint, &k.UpdatedAt)
+	err := s.Pool.QueryRow(ctx, `
+		SELECT provider, encrypted_api_key, key_hint, updated_at FROM ai_provider_configs
+		WHERE organization_id=$1 AND provider IN ('anthropic', 'openai') AND ($2='' OR provider=$2)
+		ORDER BY updated_at DESC, provider LIMIT 1`,
+		orgID, provider).Scan(&k.Provider, &k.Encrypted, &k.Hint, &k.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}

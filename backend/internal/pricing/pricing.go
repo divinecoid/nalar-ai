@@ -9,8 +9,8 @@ import (
 )
 
 // Version identifies the price table stored with each usage event, so old events can be re-priced.
-// Bump it whenever the defaults change. Source: Anthropic pricing page; verify before billing customers.
-const Version = "2026-12-02"
+// Bump it whenever the defaults change. Rates come from provider pricing pages.
+const Version = "2026-12-02.1"
 
 type Price struct{ In, Out float64 }
 
@@ -20,6 +20,7 @@ var (
 		"claude-sonnet-5-5": {In: 2, Out: 10},
 		"claude-haiku-5-5":  {In: 0.10, Out: 0.50}, // prompts <= 100K tokens
 		"claude-opus-5-5":   {In: 4, Out: 20},
+		"gpt-4o-mini":       {In: 0.15, Out: 0.60},
 	}
 )
 

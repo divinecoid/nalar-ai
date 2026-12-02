@@ -13,7 +13,8 @@ export type ImproveResult = {
 	usage?: { input_tokens: number; output_tokens: number; calls: number; cost_usd: number | null };
 };
 export type User = { id: string; email: string; name: string; org_id: string; role: string };
-export type ProviderStatus = { configured: boolean; hint?: string; model?: string; updated_at?: string };
+export type AIProvider = 'anthropic' | 'openai';
+export type ProviderStatus = { configured: boolean; provider?: AIProvider; hint?: string; model?: string; updated_at?: string };
 
 export class ApiError extends Error {
 	constructor(
@@ -26,7 +27,7 @@ export class ApiError extends Error {
 }
 
 // NOTE: the session token lives in localStorage (simple for the MVP). Move to an httpOnly
-// cookie before handling sensitive enterprise data. The Anthropic key is never stored client-side.
+// cookie before handling sensitive enterprise data. The provider key is never stored client-side.
 const TOKEN = 'nalar_token';
 const USER = 'nalar_user';
 const hasStorage = () => typeof localStorage !== 'undefined'; // false while prerendering
@@ -120,5 +121,5 @@ export const getUsage = (days = 30) => call<UsageReport>('GET', `/usage?days=${d
 
 export const improve = (prompt: string) => call<ImproveResult>('POST', '/prompts/improve', { prompt });
 export const getProvider = () => call<ProviderStatus>('GET', '/settings/ai-provider');
-export const saveProviderKey = (api_key: string) => call<ProviderStatus>('PUT', '/settings/ai-provider', { api_key });
-export const deleteProviderKey = () => call<ProviderStatus>('DELETE', '/settings/ai-provider');
+export const saveProviderKey = (api_key: string, provider: AIProvider) => call<ProviderStatus>('PUT', '/settings/ai-provider', { api_key, provider });
+export const deleteProviderKey = (provider: AIProvider) => call<ProviderStatus>('DELETE', `/settings/ai-provider?provider=${provider}`);
